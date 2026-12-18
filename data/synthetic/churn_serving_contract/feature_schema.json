@@ -1,0 +1,71 @@
+{
+  "is_synthetic": true,
+  "task": "binary_classification",
+  "target": "churned",
+  "classes": {
+    "0": "retained",
+    "1": "churned"
+  },
+  "features": [
+    {
+      "name": "tenure_months",
+      "type": "integer",
+      "description": "Months the fictional customer has been subscribed",
+      "unit": "months"
+    },
+    {
+      "name": "monthly_spend",
+      "type": "float",
+      "description": "Average monthly spend",
+      "unit": "USD"
+    },
+    {
+      "name": "support_tickets",
+      "type": "integer",
+      "description": "Support tickets opened in the last 90 days",
+      "unit": "count"
+    },
+    {
+      "name": "usage_trend",
+      "type": "float",
+      "description": "Relative change in product usage over the last 3 months (-1..1)",
+      "unit": "ratio"
+    }
+  ],
+  "serving_contract": {
+    "n_features": 4,
+    "feature_names": [
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "usage_trend"
+    ],
+    "feature_order": [
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "usage_trend"
+    ],
+    "classes": [
+      "retained",
+      "churned"
+    ],
+    "source": "production-ml-pipeline/api/models/*/*/metadata.json"
+  },
+  "standardization": {
+    "fit_on": "train.csv",
+    "mean": [
+      19.869762,
+      69.771352,
+      0.870238,
+      -0.002464
+    ],
+    "std": [
+      17.835143,
+      40.729501,
+      1.270384,
+      0.345235
+    ],
+    "note": "The shipped demo models embed their own preprocessing mean/std (from their internal standardized synthetic data), so send RAW feature values to the API; the *_standardized.csv files are for training new models."
+  }
+}

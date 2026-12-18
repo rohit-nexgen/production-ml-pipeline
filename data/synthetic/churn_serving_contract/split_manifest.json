@@ -1,0 +1,47 @@
+{
+  "dataset": "production-ml-pipeline synthetic churn (serving-contract compatible)",
+  "is_synthetic": true,
+  "seed": 20261218,
+  "split_seed": 20262225,
+  "total_rows": 6000,
+  "split_method": "stratified on label, 70/15/15",
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "full": {
+    "rows": 6000,
+    "retained_0": 4060,
+    "churned_1": 1940,
+    "churn_rate": 0.3233
+  },
+  "train": {
+    "rows": 4200,
+    "retained_0": 2842,
+    "churned_1": 1358,
+    "churn_rate": 0.3233
+  },
+  "validation": {
+    "rows": 900,
+    "retained_0": 609,
+    "churned_1": 291,
+    "churn_rate": 0.3233
+  },
+  "test": {
+    "rows": 900,
+    "retained_0": 609,
+    "churned_1": 291,
+    "churn_rate": 0.3233
+  },
+  "sha256": {
+    "churn_full.csv": "3f7c208333d512e55bd71514ed98222275ebc5183300e5e4d297819107850d84",
+    "train.csv": "829734c5b793891a6fbeb24aac7fd3a47fb32ddd999d6f19f4736a07bb697bc5",
+    "validation.csv": "3756067c43b8e29ba3237c7a151a8f47afccabf8f10b2e69c1ebd2a1b3dd2d2b",
+    "test.csv": "63ac5ffe9df7db9f6f04be76690ad8f0f7c9fd61078c2a674a4d0e5b66feab41",
+    "train_standardized.csv": "1374fdf0958a3310edc512a40b99d15431bb172e4fe3c277bd580a6e890556ad",
+    "validation_standardized.csv": "856d4aaf61dde429378efb5802842fbf2107dc764b33f28fe0a504b90cb6b388",
+    "test_standardized.csv": "f95891fa17fb9de94ad2c53221c60dd46316e1357f94b1b710efac539d6ce5ee",
+    "split_assignments.csv": "590d68e97f7d5fdf3a1e6b602ff36c1504a6a95b8297dea81fd01dfceb68f25f"
+  }
+}
