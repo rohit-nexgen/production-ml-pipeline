@@ -1,0 +1,40 @@
+name: Train and evaluate
+
+# Manual only, so training doesn't run on every push.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  train-evaluate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          found=0
+          for f in requirements.txt requirements-*.txt api/requirements.txt; do
+            if [ -f "$f" ]; then pip install -r "$f"; found=1; fi
+          done
+          if [ "$found" = 0 ]; then pip install fastapi "uvicorn[standard]" pydantic pydantic-settings numpy torch jax; fi
+      - name: Train and export models
+        run: |
+          if [ -f api/scripts/train_demo_models.py ]; then python api/scripts/train_demo_models.py --out api/models; else echo "No training script found yet."; fi
+      - name: Evaluate
+        run: |
+          if [ -f src/evaluate.py ]; then python src/evaluate.py; elif [ -f evaluate.py ]; then python evaluate.py; else echo "No evaluation entry point found yet."; fi
+      - name: Save metrics and model artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: training-artifacts
+          path: |
+            api/models/
+            artifacts/
+            metrics/
+          if-no-files-found: ignore
