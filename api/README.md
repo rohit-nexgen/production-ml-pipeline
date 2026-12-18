@@ -94,13 +94,8 @@ cd api && ../.venv/bin/python -m pytest -q
 
 ## Known imperfections
 
-- 7 tests fail on purpose-left state: `test_metadata_default`, `test_single_prediction`,
-  `test_prediction_separates_classes`, `test_batch_matches_single`, `test_batch_size_limit`,
-  `test_rate_limit_per_key`, `test_loads_artifacts_from_training_output_dir`. They were written when
-  `churn-classifier` 1.0.0 was the default and only 3 artifacts existed. The default is now
-  `machine-failure-classifier` 1.0.0 (22 features) and 6 artifacts ship, so those tests send 4-feature
-  input to the 22-feature default (422) or expect the old default/count. Their original expectations were
-  kept unchanged. To use the churn model, pass `"model_name": "churn-classifier"`.
+- API tests assert that `machine-failure-classifier` 1.0.0 remains the default; tests for four-feature churn
+  requests select `churn-classifier` explicitly.
 - A request that gives only `model_name` uses that model's latest version (for example
   `churn-classifier` resolves to 1.1.0, the JAX model).
 - Model quality is demo-grade: on the machine-failure test split the NumPy baseline (ROC AUC 0.92)
