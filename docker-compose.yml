@@ -10,4 +10,5 @@ services:
         required: false
     environment:
       PORT: "8000"
+      SERVING_API_KEYS: ${SERVING_API_KEYS:-}
     restart: unless-stopped
