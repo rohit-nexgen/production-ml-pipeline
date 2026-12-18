@@ -1,0 +1,52 @@
+{
+  "name": "churn-baseline",
+  "version": "1.0.0",
+  "framework": "numpy",
+  "framework_version": "2.5.5",
+  "task": "binary_classification",
+  "description": "Logistic regression baseline trained with NumPy gradient descent (class-weighted).",
+  "inputs": {
+    "n_features": 4,
+    "feature_names": [
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "usage_trend"
+    ]
+  },
+  "classes": [
+    "retained",
+    "churned"
+  ],
+  "threshold": 0.37,
+  "preprocessing": {
+    "mean": [
+      19.869762,
+      69.771352,
+      0.870238,
+      -0.002464
+    ],
+    "std": [
+      17.835143,
+      40.729501,
+      1.270384,
+      0.345235
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.6144,
+    "accuracy_at_0.5": 0.6956,
+    "precision": 0.4483,
+    "recall": 0.8351,
+    "f1": 0.5834,
+    "roc_auc": 0.7722,
+    "log_loss": 0.5651,
+    "eval_split": "test",
+    "eval_samples": 900,
+    "positive_rate": 0.3233
+  },
+  "dataset": "data/synthetic/churn_serving_contract (synthetic churn)",
+  "trained_at": "2026-12-18T16:29:37+00:00",
+  "architecture": "logistic_regression",
+  "artifact_file": "model.npz"
+}
