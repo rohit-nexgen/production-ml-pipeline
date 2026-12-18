@@ -1,0 +1,59 @@
+{
+  "name": "churn-classifier",
+  "version": "1.0.0",
+  "framework": "pytorch",
+  "framework_version": "2.16.0+cpu",
+  "task": "binary_classification",
+  "description": "MLP (4-16-8-1) trained with PyTorch and saved with torch.export.",
+  "inputs": {
+    "n_features": 4,
+    "feature_names": [
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "usage_trend"
+    ]
+  },
+  "classes": [
+    "retained",
+    "churned"
+  ],
+  "threshold": 0.4,
+  "preprocessing": {
+    "mean": [
+      19.869762,
+      69.771352,
+      0.870238,
+      -0.002464
+    ],
+    "std": [
+      17.835143,
+      40.729501,
+      1.270384,
+      0.345235
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.6489,
+    "accuracy_at_0.5": 0.6978,
+    "precision": 0.4747,
+    "recall": 0.8076,
+    "f1": 0.598,
+    "roc_auc": 0.7715,
+    "log_loss": 0.5696,
+    "eval_split": "test",
+    "eval_samples": 900,
+    "positive_rate": 0.3233
+  },
+  "dataset": "data/synthetic/churn_serving_contract (synthetic churn)",
+  "trained_at": "2026-12-18T16:29:39+00:00",
+  "format": "exported_program",
+  "artifact_file": "model.pt2",
+  "architecture": {
+    "type": "mlp",
+    "hidden_dims": [
+      16,
+      8
+    ]
+  }
+}
