@@ -1,0 +1,41 @@
+lead_id,name_hash,email_masked,email_hash,phone_masked,city,state,age_band,signup_month,lead_source,is_synthetic
+SYNLEAD-0001,dad276b7021a,r***@example.com,190e8b7164d0,(***) ***-0157,Fairview,NC,60-69,2025-06,referral,true
+SYNLEAD-0002,569f782d6b0e,r***@example.com,612b0c639eaa,(***) ***-0102,Kingston,NY,40-49,2025-06,referral,true
+SYNLEAD-0003,af9eda6f517a,r***@example.net,37088c687c48,(***) ***-0126,Georgetown,KY,50-59,2025-05,web_form,true
+SYNLEAD-0004,2e8d7ca12e63,r***@example.net,b3af76cba1ea,(***) ***-0192,Kingston,NY,30-39,2026-01,web_form,true
+SYNLEAD-0005,19ef3c055145,q***@example.com,b6c434b0d9ee,(***) ***-0118,Riverton,TX,60-69,2026-08,web_form,true
+SYNLEAD-0006,49a7ec293dac,k***@example.net,419b7eaa6cca,(***) ***-0180,Riverton,TX,60-69,2025-09,newsletter,true
+SYNLEAD-0007,0219d26e940a,c***@example.org,4658520c7e92,(***) ***-0178,Maplewood,OH,70-79,2026-04,referral,true
+SYNLEAD-0008,eb34434c91e2,k***@example.net,8b8cd1b866e4,(***) ***-0100,Brookfield,WI,40-49,2026-03,web_form,true
+SYNLEAD-0009,b0d4f0beebb1,d***@example.com,6c89b7b44918,(***) ***-0151,Lakeview,MI,20-29,2026-09,web_form,true
+SYNLEAD-0010,d16d30e79a62,l***@example.com,bf3e7225c38b,(***) ***-0141,Riverton,TX,40-49,2026-02,web_form,true
+SYNLEAD-0011,6dae9837a1ea,c***@example.com,f40f1b76d2c1,(***) ***-0117,Kingston,NY,40-49,2026-08,referral,true
+SYNLEAD-0012,16c04131ca4b,t***@example.com,b7b2e785333b,(***) ***-0155,Fairview,NC,40-49,2026-09,web_form,true
+SYNLEAD-0013,94c5598ecbd8,h***@example.org,d4d61fb6469a,(***) ***-0184,Riverton,TX,40-49,2025-06,web_form,true
+SYNLEAD-0014,0f1d3e2cb22f,l***@example.com,1509d5d913ce,(***) ***-0108,Maplewood,OH,60-69,2026-04,trade_show,true
+SYNLEAD-0015,e38afc77720b,a***@example.com,6bec96cc2373,(***) ***-0127,Fairview,NC,50-59,2026-05,newsletter,true
+SYNLEAD-0016,ddd1337b65e5,r***@example.net,e5617aeddb77,(***) ***-0117,Kingston,NY,70-79,2026-09,web_form,true
+SYNLEAD-0017,245f6ba3dfaa,j***@example.org,8f38296a9040,(***) ***-0145,Cedar Falls,IA,50-59,2026-11,newsletter,true
+SYNLEAD-0018,57f363d750a3,d***@example.org,fe17b4ff6c40,(***) ***-0175,Maplewood,OH,70-79,2025-01,referral,true
+SYNLEAD-0019,71a2a52a952c,t***@example.org,f11844dcd354,(***) ***-0171,Kingston,NY,30-39,2025-10,newsletter,true
+SYNLEAD-0020,76a0ab05c020,a***@example.org,342c8e3c956b,(***) ***-0125,Georgetown,KY,50-59,2026-05,web_form,true
+SYNLEAD-0021,6e32c93d2566,c***@example.com,e1980f27739b,(***) ***-0105,Fairview,NC,70-79,2026-10,web_form,true
+SYNLEAD-0022,2529c44076c6,d***@example.net,3e0285036b9f,(***) ***-0140,Riverton,TX,40-49,2025-06,trade_show,true
+SYNLEAD-0023,e8e18ab4626d,m***@example.org,1abcdaf5b809,(***) ***-0121,Fairview,NC,70-79,2026-09,web_form,true
+SYNLEAD-0024,50aff87d45a7,t***@example.org,55722d8732b3,(***) ***-0121,Kingston,NY,50-59,2026-05,trade_show,true
+SYNLEAD-0025,e1e3af23500a,s***@example.net,6c394d30346a,(***) ***-0177,Fairview,NC,50-59,2026-04,trade_show,true
+SYNLEAD-0026,5e3daee8d189,q***@example.org,820d1b1434da,(***) ***-0143,Kingston,NY,60-69,2025-08,newsletter,true
+SYNLEAD-0027,c1a3060008bf,r***@example.com,f2920dd03dea,(***) ***-0129,Cedar Falls,IA,70-79,2025-09,web_form,true
+SYNLEAD-0028,6dc27be74d77,r***@example.com,da5d92a17aaf,(***) ***-0135,Cedar Falls,IA,50-59,2026-05,newsletter,true
+SYNLEAD-0029,b76d3f783050,e***@example.org,b03115209a58,(***) ***-0134,Brookfield,WI,60-69,2026-07,web_form,true
+SYNLEAD-0030,2255aadbcd11,e***@example.net,0076ae629cba,(***) ***-0160,Cedar Falls,IA,60-69,2025-08,newsletter,true
+SYNLEAD-0031,02fe3b3b62cd,f***@example.com,7a5edee50c6f,(***) ***-0100,Riverton,TX,40-49,2025-07,trade_show,true
+SYNLEAD-0032,f7c342b7c15b,d***@example.net,7d92553639e9,(***) ***-0183,Kingston,NY,40-49,2025-11,newsletter,true
+SYNLEAD-0033,c73f4b94d7fa,d***@example.com,d5143ac336aa,(***) ***-0106,Lakeview,MI,20-29,2025-02,referral,true
+SYNLEAD-0034,4956e7775bcd,k***@example.net,03da5008bfc7,(***) ***-0146,Riverton,TX,60-69,2025-07,trade_show,true
+SYNLEAD-0035,07b707cd95dc,a***@example.com,3dbf70a16283,(***) ***-0134,Kingston,NY,40-49,2026-03,newsletter,true
+SYNLEAD-0036,fa46e128ea54,s***@example.net,83b9111a1d76,(***) ***-0155,Maplewood,OH,30-39,2025-10,web_form,true
+SYNLEAD-0037,60d5674bd321,a***@example.net,0e7138306d1e,(***) ***-0164,Brookfield,WI,70-79,2025-11,trade_show,true
+SYNLEAD-0038,b780cf9627fe,d***@example.com,fbd7678c9e08,(***) ***-0153,Fairview,NC,40-49,2026-07,web_form,true
+SYNLEAD-0039,c00812397fe1,d***@example.com,5ed2b53df1a1,(***) ***-0174,Riverton,TX,30-39,2025-01,referral,true
+SYNLEAD-0040,e767c9ce7b38,e***@example.com,cecbcb3c2f99,(***) ***-0184,Riverton,TX,50-59,2025-06,trade_show,true

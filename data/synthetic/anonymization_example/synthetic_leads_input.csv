@@ -1,0 +1,41 @@
+lead_id,full_name,email,phone,street_address,city,state,age,signup_date,lead_source,notes,is_synthetic
+SYNLEAD-0001,Reese Alden,reese.alden36@example.com,(494) 555-0157,675 Sample St,Fairview,NC,65,2025-06-04,referral,Fictional note for Reese: requested a demo callback.,true
+SYNLEAD-0002,Reese Pemberly,reese.pemberly98@example.com,(747) 555-0102,131 Placeholder Ave,Kingston,NY,40,2025-06-29,referral,Fictional note for Reese: requested a demo callback.,true
+SYNLEAD-0003,Reese Iverson,reese.iverson99@example.net,(525) 555-0126,143 Demo Blvd,Georgetown,KY,59,2025-05-29,web_form,Fictional note for Reese: requested a demo callback.,true
+SYNLEAD-0004,Reese Thornbury,reese.thornbury94@example.net,(579) 555-0192,322 Demo Blvd,Kingston,NY,33,2026-01-20,web_form,Fictional note for Reese: requested a demo callback.,true
+SYNLEAD-0005,Quinn Ellery,quinn.ellery73@example.com,(905) 555-0118,914 Sample St,Riverton,TX,67,2026-08-19,web_form,Fictional note for Quinn: requested a demo callback.,true
+SYNLEAD-0006,Kai Quillon,kai.quillon97@example.net,(374) 555-0180,961 Demo Blvd,Riverton,TX,67,2025-09-24,newsletter,Fictional note for Kai: requested a demo callback.,true
+SYNLEAD-0007,Casey Iverson,casey.iverson18@example.org,(898) 555-0178,586 Fictional Way,Maplewood,OH,71,2026-04-25,referral,Fictional note for Casey: requested a demo callback.,true
+SYNLEAD-0008,Kai Osprey,kai.osprey32@example.net,(675) 555-0100,620 Demo Blvd,Brookfield,WI,43,2026-03-27,web_form,Fictional note for Kai: requested a demo callback.,true
+SYNLEAD-0009,Drew Quillon,drew.quillon67@example.com,(256) 555-0151,93 Fictional Way,Lakeview,MI,21,2026-09-08,web_form,Fictional note for Drew: requested a demo callback.,true
+SYNLEAD-0010,Logan Dunmore,logan.dunmore61@example.com,(620) 555-0141,656 Example Lane,Riverton,TX,43,2026-02-18,web_form,Fictional note for Logan: requested a demo callback.,true
+SYNLEAD-0011,Casey Glenmoor,casey.glenmoor49@example.com,(259) 555-0117,710 Fictional Way,Kingston,NY,46,2026-08-27,referral,Fictional note for Casey: requested a demo callback.,true
+SYNLEAD-0012,Taylor Thornbury,taylor.thornbury90@example.com,(973) 555-0155,419 Example Lane,Fairview,NC,40,2026-09-05,web_form,Fictional note for Taylor: requested a demo callback.,true
+SYNLEAD-0013,Harper Dunmore,harper.dunmore44@example.org,(678) 555-0184,757 Sample St,Riverton,TX,48,2025-06-25,web_form,Fictional note for Harper: requested a demo callback.,true
+SYNLEAD-0014,Logan Ellery,logan.ellery3@example.com,(673) 555-0108,675 Sample St,Maplewood,OH,60,2026-04-10,trade_show,Fictional note for Logan: requested a demo callback.,true
+SYNLEAD-0015,Alex Osprey,alex.osprey74@example.com,(758) 555-0127,233 Sample St,Fairview,NC,52,2026-05-29,newsletter,Fictional note for Alex: requested a demo callback.,true
+SYNLEAD-0016,Rowan Corwin,rowan.corwin51@example.net,(823) 555-0117,838 Demo Blvd,Kingston,NY,70,2026-09-06,web_form,Fictional note for Rowan: requested a demo callback.,true
+SYNLEAD-0017,Jamie Thornbury,jamie.thornbury93@example.org,(822) 555-0145,715 Fictional Way,Cedar Falls,IA,56,2026-11-02,newsletter,Fictional note for Jamie: requested a demo callback.,true
+SYNLEAD-0018,Drew Iverson,drew.iverson57@example.org,(767) 555-0175,72 Sample St,Maplewood,OH,71,2025-01-28,referral,Fictional note for Drew: requested a demo callback.,true
+SYNLEAD-0019,Taylor Ellery,taylor.ellery24@example.org,(888) 555-0171,147 Placeholder Ave,Kingston,NY,37,2025-10-04,newsletter,Fictional note for Taylor: requested a demo callback.,true
+SYNLEAD-0020,Avery Kestrel,avery.kestrel43@example.org,(376) 555-0125,327 Sample St,Georgetown,KY,53,2026-05-13,web_form,Fictional note for Avery: requested a demo callback.,true
+SYNLEAD-0021,Casey Juniper,casey.juniper52@example.com,(603) 555-0105,149 Placeholder Ave,Fairview,NC,72,2026-10-04,web_form,Fictional note for Casey: requested a demo callback.,true
+SYNLEAD-0022,Drew Ravenswood,drew.ravenswood33@example.net,(890) 555-0140,897 Placeholder Ave,Riverton,TX,44,2025-06-20,trade_show,Fictional note for Drew: requested a demo callback.,true
+SYNLEAD-0023,Morgan Marlow,morgan.marlow17@example.org,(699) 555-0121,192 Placeholder Ave,Fairview,NC,70,2026-09-15,web_form,Fictional note for Morgan: requested a demo callback.,true
+SYNLEAD-0024,Taylor Juniper,taylor.juniper19@example.org,(361) 555-0121,825 Placeholder Ave,Kingston,NY,50,2026-05-28,trade_show,Fictional note for Taylor: requested a demo callback.,true
+SYNLEAD-0025,Sage Iverson,sage.iverson19@example.net,(395) 555-0177,637 Sample St,Fairview,NC,55,2026-04-25,trade_show,Fictional note for Sage: requested a demo callback.,true
+SYNLEAD-0026,Quinn Kestrel,quinn.kestrel6@example.org,(689) 555-0143,563 Demo Blvd,Kingston,NY,65,2025-08-21,newsletter,Fictional note for Quinn: requested a demo callback.,true
+SYNLEAD-0027,Reese Norwood,reese.norwood56@example.com,(605) 555-0129,8 Demo Blvd,Cedar Falls,IA,74,2025-09-03,web_form,Fictional note for Reese: requested a demo callback.,true
+SYNLEAD-0028,Rowan Quillon,rowan.quillon63@example.com,(405) 555-0135,642 Sample St,Cedar Falls,IA,54,2026-05-25,newsletter,Fictional note for Rowan: requested a demo callback.,true
+SYNLEAD-0029,Emerson Ravenswood,emerson.ravenswood93@example.org,(234) 555-0134,502 Fictional Way,Brookfield,WI,60,2026-07-16,web_form,Fictional note for Emerson: requested a demo callback.,true
+SYNLEAD-0030,Emerson Juniper,emerson.juniper96@example.net,(825) 555-0160,37 Fictional Way,Cedar Falls,IA,63,2025-08-22,newsletter,Fictional note for Emerson: requested a demo callback.,true
+SYNLEAD-0031,Finley Quillon,finley.quillon71@example.com,(792) 555-0100,726 Sample St,Riverton,TX,45,2025-07-23,trade_show,Fictional note for Finley: requested a demo callback.,true
+SYNLEAD-0032,Dakota Osprey,dakota.osprey36@example.net,(545) 555-0183,460 Sample St,Kingston,NY,48,2025-11-11,newsletter,Fictional note for Dakota: requested a demo callback.,true
+SYNLEAD-0033,Drew Thornbury,drew.thornbury89@example.com,(754) 555-0106,385 Demo Blvd,Lakeview,MI,25,2025-02-19,referral,Fictional note for Drew: requested a demo callback.,true
+SYNLEAD-0034,Kai Norwood,kai.norwood36@example.net,(647) 555-0146,241 Demo Blvd,Riverton,TX,66,2025-07-13,trade_show,Fictional note for Kai: requested a demo callback.,true
+SYNLEAD-0035,Alex Pemberly,alex.pemberly26@example.com,(790) 555-0134,908 Fictional Way,Kingston,NY,47,2026-03-28,newsletter,Fictional note for Alex: requested a demo callback.,true
+SYNLEAD-0036,Sage Norwood,sage.norwood3@example.net,(671) 555-0155,812 Sample St,Maplewood,OH,32,2025-10-27,web_form,Fictional note for Sage: requested a demo callback.,true
+SYNLEAD-0037,Avery Glenmoor,avery.glenmoor50@example.net,(370) 555-0164,77 Placeholder Ave,Brookfield,WI,71,2025-11-18,trade_show,Fictional note for Avery: requested a demo callback.,true
+SYNLEAD-0038,Dakota Norwood,dakota.norwood81@example.com,(631) 555-0153,976 Placeholder Ave,Fairview,NC,48,2026-07-13,web_form,Fictional note for Dakota: requested a demo callback.,true
+SYNLEAD-0039,Dakota Corwin,dakota.corwin4@example.com,(509) 555-0174,885 Demo Blvd,Riverton,TX,32,2025-01-28,referral,Fictional note for Dakota: requested a demo callback.,true
+SYNLEAD-0040,Emerson Ellery,emerson.ellery53@example.com,(670) 555-0184,819 Fictional Way,Riverton,TX,54,2025-06-18,trade_show,Fictional note for Emerson: requested a demo callback.,true
