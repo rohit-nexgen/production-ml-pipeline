@@ -2,12 +2,10 @@ from __future__ import annotations
 
 import json
 import shutil
-from pathlib import Path
 
 import pytest
-from fastapi.testclient import TestClient
-
 from conftest import API_DIR, OTHER_KEY, TEST_KEY, make_settings
+from fastapi.testclient import TestClient
 from serving.app import create_app
 
 GOOD = [0.4, -1.2, 0.3, 1.1]
@@ -84,9 +82,10 @@ def test_metadata_default(client, auth):
     m = r.json()
     for k in ("name", "version", "framework", "metrics"):
         assert k in m
-    assert m["name"] == "churn-classifier" and m["version"] == "1.0.0" and m["framework"] == "pytorch"
+    assert m["name"] == "machine-failure-classifier"
+    assert m["version"] == "1.0.0" and m["framework"] == "pytorch"
     assert m["is_default"] is True
-    assert m["n_features"] == 4 and len(m["feature_names"]) == 4
+    assert m["n_features"] == 22 and len(m["feature_names"]) == 22
     assert 0.5 < m["metrics"]["roc_auc"] <= 1.0
 
 
@@ -98,7 +97,11 @@ def test_list_models(client, auth):
     assert frameworks[("churn-classifier", "1.0.0")] == "pytorch"
     assert frameworks[("churn-classifier", "1.1.0")] == "jax"
     assert frameworks[("churn-baseline", "1.0.0")] == "numpy"
-    assert body["default"]["framework"] == "pytorch"
+    assert body["default"] == {
+        "name": "machine-failure-classifier",
+        "version": "1.0.0",
+        "framework": "pytorch",
+    }
 
 
 def test_specific_version_metadata(client, auth):
@@ -113,7 +116,8 @@ def test_unknown_route_error_shape(client):
 
 # ---------------- prediction ----------------
 def test_single_prediction(client, auth):
-    r = client.post("/v1/predict", json={"features": GOOD}, headers=auth)
+    r = client.post("/v1/predict", json={"features": GOOD, "model_name": "churn-classifier",
+                                          "model_version": "1.0.0"}, headers=auth)
     assert r.status_code == 200, r.text
     body = r.json()
     assert body["model"] == {"name": "churn-classifier", "version": "1.0.0", "framework": "pytorch"}
@@ -125,8 +129,9 @@ def test_single_prediction(client, auth):
 
 def test_prediction_separates_classes(client, auth):
     # positive direction: low tenure, high tickets, negative trend
-    hi = client.post("/v1/predict", json={"features": [-2.0, 0.5, 2.0, -2.0]}, headers=auth).json()
-    lo = client.post("/v1/predict", json={"features": [2.0, 0.0, -2.0, 2.0]}, headers=auth).json()
+    model = {"model_name": "churn-classifier", "model_version": "1.0.0"}
+    hi = client.post("/v1/predict", json={"features": [-2.0, 0.5, 2.0, -2.0], **model}, headers=auth).json()
+    lo = client.post("/v1/predict", json={"features": [2.0, 0.0, -2.0, 2.0], **model}, headers=auth).json()
     assert hi["prediction"]["probability"] > 0.8 and hi["prediction"]["label"] == "churned"
     assert lo["prediction"]["probability"] < 0.2 and lo["prediction"]["label"] == "retained"
     assert hi["prediction"]["label"] == "churned"
@@ -161,17 +166,19 @@ def test_frameworks_broadly_agree(client, auth):
 
 def test_batch_matches_single(client, auth):
     rows = [GOOD, [1.0, 1.0, -1.0, 0.5], [-2.0, 0.5, 2.0, -2.0]]
-    b = client.post("/v1/predict/batch", json={"instances": rows}, headers=auth)
+    model = {"model_name": "churn-classifier", "model_version": "1.0.0"}
+    b = client.post("/v1/predict/batch", json={"instances": rows, **model}, headers=auth)
     assert b.status_code == 200 and b.json()["count"] == 3
     for row, bp in zip(rows, b.json()["predictions"]):
-        sp = client.post("/v1/predict", json={"features": row}, headers=auth).json()["prediction"]
+        sp = client.post("/v1/predict", json={"features": row, **model}, headers=auth).json()["prediction"]
         assert sp == bp
 
 
 def test_batch_size_limit(client, auth):
-    ok = client.post("/v1/predict/batch", json={"instances": [GOOD] * 100}, headers=auth)
+    model = {"model_name": "churn-classifier", "model_version": "1.0.0"}
+    ok = client.post("/v1/predict/batch", json={"instances": [GOOD] * 100, **model}, headers=auth)
     assert ok.status_code == 200
-    r = client.post("/v1/predict/batch", json={"instances": [GOOD] * 101}, headers=auth)
+    r = client.post("/v1/predict/batch", json={"instances": [GOOD] * 101, **model}, headers=auth)
     assert_error(r, 422, "batch_too_large")
     assert r.json()["error"]["details"]["max_batch_size"] == 100
 
@@ -245,13 +252,17 @@ def test_rate_limit_per_key(tmp_path):
     with TestClient(create_app(s)) as c:
         h = {"X-API-Key": TEST_KEY}
         for _ in range(3):
-            assert c.post("/v1/predict", json={"features": GOOD}, headers=h).status_code == 200
-        r = c.post("/v1/predict", json={"features": GOOD}, headers=h)
+            assert c.post("/v1/predict", json={"features": GOOD, "model_name": "churn-classifier",
+                                                "model_version": "1.0.0"}, headers=h).status_code == 200
+        r = c.post("/v1/predict", json={"features": GOOD, "model_name": "churn-classifier",
+                                        "model_version": "1.0.0"}, headers=h)
         assert_error(r, 429, "rate_limited")
         assert int(r.headers["Retry-After"]) >= 1
         assert r.json()["error"]["details"]["scope"] == "api_key"
         # a different key has its own bucket
-        assert c.post("/v1/predict", json={"features": GOOD}, headers={"X-API-Key": OTHER_KEY}).status_code == 200
+        assert c.post("/v1/predict", json={"features": GOOD, "model_name": "churn-classifier",
+                                            "model_version": "1.0.0"},
+                      headers={"X-API-Key": OTHER_KEY}).status_code == 200
 
 
 def test_rate_limit_per_ip(tmp_path):
@@ -301,7 +312,7 @@ def test_loads_artifacts_from_training_output_dir(tmp_path):
         assert ("churn-classifier", "2.0.0") in versions and ("broken", "0.0.1") not in versions
         r = c.post("/v1/predict", json={"features": GOOD, "model_version": "2.0.0"}, headers=h)
         assert r.status_code == 200 and r.json()["model"]["version"] == "2.0.0"
-        assert c.get("/ready").json()["models_loaded"] == 4
+        assert c.get("/ready").json()["models_loaded"] == len(versions)
 
 
 # ---------------- default machine-failure model and version-only selection ----------------
