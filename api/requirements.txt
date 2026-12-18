@@ -1,0 +1,12 @@
+# Serving API dependencies (Python 3.13)
+fastapi==0.168.3
+uvicorn==0.58.0
+pydantic==2.14.4
+pydantic-settings==2.16.4
+numpy==2.5.5
+httpx==0.29.0
+pytest==9.2.0
+# Model runtimes used by the shipped artifacts.
+# torch is the CPU build: pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0
+jax[cpu]==0.12.1
