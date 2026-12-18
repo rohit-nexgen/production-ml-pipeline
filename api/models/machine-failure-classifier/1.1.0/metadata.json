@@ -1,0 +1,113 @@
+{
+  "name": "machine-failure-classifier",
+  "version": "1.1.0",
+  "framework": "jax",
+  "framework_version": "0.12.1",
+  "task": "binary_classification",
+  "description": "MLP (22-32-16-1) trained with JAX and Adam; parameters exported as a flattened npz.",
+  "inputs": {
+    "n_features": 22,
+    "feature_names": [
+      "machine_age_years",
+      "operating_hours_total",
+      "hours_since_maintenance",
+      "ambient_temp_c",
+      "process_temp_c",
+      "vibration_mm_s",
+      "rotation_rpm",
+      "torque_nm",
+      "pressure_bar",
+      "load_pct",
+      "error_count_7d",
+      "sensor_dropout_flag",
+      "machine_type=CNC Mill",
+      "machine_type=Hydraulic Press",
+      "machine_type=Conveyor Drive",
+      "machine_type=Air Compressor",
+      "machine_type=Injection Molder",
+      "machine_type=Packaging Line",
+      "site=Site-North",
+      "site=Site-South",
+      "site=Site-East",
+      "site=Site-West"
+    ]
+  },
+  "classes": [
+    "negative",
+    "positive"
+  ],
+  "threshold": 0.2,
+  "preprocessing": {
+    "mean": [
+      5.826953,
+      14822.535686,
+      400.911657,
+      21.94594,
+      33.946697,
+      2.865158,
+      1373.023114,
+      56.20122,
+      6.306644,
+      65.142571,
+      0.586,
+      0.041286,
+      0.244,
+      0.146714,
+      0.215429,
+      0.144143,
+      0.147143,
+      0.102571,
+      0.239857,
+      0.255429,
+      0.253286,
+      0.251429
+    ],
+    "std": [
+      5.443058,
+      14264.120162,
+      398.14834,
+      5.022883,
+      5.642113,
+      0.740691,
+      181.919249,
+      10.573732,
+      1.382318,
+      15.087569,
+      0.855756,
+      0.19895,
+      0.429493,
+      0.353821,
+      0.411119,
+      0.351235,
+      0.354248,
+      0.303398,
+      0.426996,
+      0.436102,
+      0.434893,
+      0.433834
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.886,
+    "accuracy_at_0.5": 0.906,
+    "precision": 0.4039,
+    "recall": 0.6212,
+    "f1": 0.4896,
+    "roc_auc": 0.8423,
+    "log_loss": 0.6012,
+    "eval_split": "test",
+    "eval_samples": 1500,
+    "positive_rate": 0.088
+  },
+  "dataset": "data/synthetic/encoded_for_serving (synthetic machine failure, one-hot encoded)",
+  "trained_at": "2026-12-18T16:29:37+00:00",
+  "format": "npz",
+  "artifact_file": "params.npz",
+  "architecture": {
+    "type": "mlp",
+    "hidden_dims": [
+      32,
+      16
+    ]
+  }
+}
