@@ -1,0 +1,59 @@
+{
+  "name": "churn-classifier",
+  "version": "1.1.0",
+  "framework": "jax",
+  "framework_version": "0.12.1",
+  "task": "binary_classification",
+  "description": "MLP (4-16-8-1) trained with JAX and Adam; parameters exported as a flattened npz.",
+  "inputs": {
+    "n_features": 4,
+    "feature_names": [
+      "tenure_months",
+      "monthly_spend",
+      "support_tickets",
+      "usage_trend"
+    ]
+  },
+  "classes": [
+    "retained",
+    "churned"
+  ],
+  "threshold": 0.43,
+  "preprocessing": {
+    "mean": [
+      19.869762,
+      69.771352,
+      0.870238,
+      -0.002464
+    ],
+    "std": [
+      17.835143,
+      40.729501,
+      1.270384,
+      0.345235
+    ]
+  },
+  "metrics": {
+    "accuracy": 0.6644,
+    "accuracy_at_0.5": 0.7011,
+    "precision": 0.4878,
+    "recall": 0.7526,
+    "f1": 0.5919,
+    "roc_auc": 0.7639,
+    "log_loss": 0.5735,
+    "eval_split": "test",
+    "eval_samples": 900,
+    "positive_rate": 0.3233
+  },
+  "dataset": "data/synthetic/churn_serving_contract (synthetic churn)",
+  "trained_at": "2026-12-18T16:29:44+00:00",
+  "format": "npz",
+  "artifact_file": "params.npz",
+  "architecture": {
+    "type": "mlp",
+    "hidden_dims": [
+      16,
+      8
+    ]
+  }
+}
