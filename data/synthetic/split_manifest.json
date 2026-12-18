@@ -1,0 +1,44 @@
+{
+  "dataset": "production-ml-pipeline synthetic machine failure classification",
+  "is_synthetic": true,
+  "seed": 20261218,
+  "split_seed": 20262218,
+  "total_rows": 10000,
+  "split_method": "stratified on label, random shuffle per class, ratios 70/15/15, largest-remainder-free rounding per class",
+  "ratios": {
+    "train": 0.7,
+    "validation": 0.15,
+    "test": 0.15
+  },
+  "full": {
+    "rows": 10000,
+    "label_0": 9119,
+    "label_1": 881,
+    "positive_rate": 0.0881
+  },
+  "train": {
+    "rows": 7000,
+    "label_0": 6383,
+    "label_1": 617,
+    "positive_rate": 0.0881
+  },
+  "validation": {
+    "rows": 1500,
+    "label_0": 1368,
+    "label_1": 132,
+    "positive_rate": 0.088
+  },
+  "test": {
+    "rows": 1500,
+    "label_0": 1368,
+    "label_1": 132,
+    "positive_rate": 0.088
+  },
+  "sha256": {
+    "machine_failure_full.csv": "c7a4b317ac4e7b443754a7f43254338ce19d8f4b3971c077b8bae6f41fb156d8",
+    "train.csv": "0bad13afc817330859141eab76487d86bd3fe36fd3ad04aec9b125e88048dc5f",
+    "validation.csv": "b291644b1deb7f6e690139dd394222a0bbe92b566c8489a8628d3459f5e59d10",
+    "test.csv": "7e675ca2fd9d47c64736894751de1f44cad08abc42d463eff4a87836cd607af4",
+    "split_assignments.csv": "e95bf270466a8d11aaa520f5dd8ce63aed07d0b42583f185b0a2a86874074864"
+  }
+}

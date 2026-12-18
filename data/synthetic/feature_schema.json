@@ -1,0 +1,110 @@
+{
+  "is_synthetic": true,
+  "task": "binary classification",
+  "target": "machine_failure_next_7d",
+  "target_description": "1 = fictional machine fails within the next 7 days, 0 = no failure",
+  "id_column": "row_id",
+  "features": [
+    {
+      "name": "machine_type",
+      "type": "categorical",
+      "description": "Fictional machine class",
+      "unit": ""
+    },
+    {
+      "name": "site",
+      "type": "categorical",
+      "description": "Fictional plant site",
+      "unit": ""
+    },
+    {
+      "name": "machine_age_years",
+      "type": "float",
+      "description": "Age of the machine",
+      "unit": "years"
+    },
+    {
+      "name": "operating_hours_total",
+      "type": "float",
+      "description": "Cumulative operating hours",
+      "unit": "hours"
+    },
+    {
+      "name": "hours_since_maintenance",
+      "type": "float",
+      "description": "Operating hours since last maintenance",
+      "unit": "hours"
+    },
+    {
+      "name": "ambient_temp_c",
+      "type": "float",
+      "description": "Ambient temperature near the machine",
+      "unit": "degC"
+    },
+    {
+      "name": "process_temp_c",
+      "type": "float",
+      "description": "Process temperature",
+      "unit": "degC"
+    },
+    {
+      "name": "vibration_mm_s",
+      "type": "float",
+      "description": "Vibration velocity (RMS), daily mean",
+      "unit": "mm/s"
+    },
+    {
+      "name": "rotation_rpm",
+      "type": "float",
+      "description": "Rotational speed, daily mean",
+      "unit": "rpm"
+    },
+    {
+      "name": "torque_nm",
+      "type": "float",
+      "description": "Torque, daily mean",
+      "unit": "Nm"
+    },
+    {
+      "name": "pressure_bar",
+      "type": "float",
+      "description": "Hydraulic/pneumatic pressure, daily mean",
+      "unit": "bar"
+    },
+    {
+      "name": "load_pct",
+      "type": "float",
+      "description": "Average load as percent of rated capacity",
+      "unit": "percent"
+    },
+    {
+      "name": "error_count_7d",
+      "type": "integer",
+      "description": "Controller error/warning count in the last 7 days",
+      "unit": "count"
+    },
+    {
+      "name": "sensor_dropout_flag",
+      "type": "integer",
+      "description": "1 if any sensor reading was missing that day",
+      "unit": "0/1"
+    }
+  ],
+  "categorical_values": {
+    "machine_type": [
+      "CNC Mill",
+      "Hydraulic Press",
+      "Conveyor Drive",
+      "Air Compressor",
+      "Injection Molder",
+      "Packaging Line"
+    ],
+    "site": [
+      "Site-North",
+      "Site-South",
+      "Site-East",
+      "Site-West"
+    ]
+  },
+  "leakage_notes": "No feature is derived from the label. Fit scalers/encoders on train.csv only; use validation.csv for model selection and threshold tuning; report final metrics on test.csv."
+}
