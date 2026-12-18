@@ -1,0 +1,12 @@
+# Example only. Not applied by CI. Requires Rohit's approval before use.
+# Use a free instance type only.
+services:
+  - type: web
+    name: production-ml-pipeline
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /health
+    envVars:
+      - key: PORT
+        value: "8000"

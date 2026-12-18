@@ -1,0 +1,23 @@
+# Example only. Not applied by CI. Requires Rohit's approval before use.
+apiVersion: serving.knative.dev/v1
+kind: Service
+metadata:
+  name: production-ml-pipeline
+spec:
+  template:
+    metadata:
+      annotations:
+        autoscaling.knative.dev/maxScale: "1"
+    spec:
+      containerConcurrency: 20
+      containers:
+        - image: IMAGE_URI_TO_FILL_IN
+          ports:
+            - containerPort: 8000
+          env:
+            - name: PORT
+              value: "8000"
+          resources:
+            limits:
+              cpu: "1"
+              memory: 1Gi
